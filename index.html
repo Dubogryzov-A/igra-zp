@@ -1069,6 +1069,228 @@ body.in-battle #cluster{position:static!important;top:auto!important;right:auto!
 </div></div>
 </main>
 
+<!-- ================= SD-CLOUD v1 =================
+     Аккаунт / вход / ЛК / облачная статистика (Supabase).
+     Единственная вставка в файл. Механика игры не изменяется.
+     Игра связывается с этим блоком через штатный мост window.SNOWDUEL. -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>window.supabase||document.write('<script src="https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"><\/script>');</script>
+<style>
+#sdov input,#sdov select{width:100%;box-sizing:border-box;padding:9px 10px;margin:4px 0;border-radius:10px;border:1px solid var(--line2);background:var(--inner);color:var(--ink);font:inherit}
+#sdov .sdgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:760px){#sdov .sdgrid{grid-template-columns:1fr}}
+#sdov .sdbox{border:1px solid var(--line);border-radius:14px;padding:12px;background:var(--inner)}
+#sdov h3{margin:2px 0 8px;font-size:15px}
+#sdov table{width:100%;border-collapse:collapse;font-size:13px}
+#sdov td,#sdov th{border-bottom:1px solid var(--line);padding:5px 6px;text-align:left;vertical-align:top}
+#sdov .sdmsg{margin:8px 0;padding:8px 10px;border-radius:10px;border:1px solid var(--line2);background:var(--inner);font-size:13px;white-space:pre-wrap}
+#sdov .sdtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 10px}
+#sdov .sdok{color:var(--ok)} #sdov .sdbad{color:var(--bad)} #sdov .sdmut{color:var(--mut)}
+#sdov details{margin:6px 0}#sdov summary{cursor:pointer}
+</style>
+<script>
+(function(){
+"use strict";
+var SB_URL='https://elyzeavxohswzfcjfewf.supabase.co';
+var SB_KEY='sb_publishable_7Yz-5DxJjY180oaqU0Pc2A_-8ZFAHHb';
+var REF='elyzeavxohswzfcjfewf';
+var sb=null,USER=null,PROF=null,TAB='auth';
+try{if(window.supabase&&window.supabase.createClient)sb=window.supabase.createClient(SB_URL,SB_KEY);}catch(e){}
+function jget(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v;}catch(e){return d;}}
+function jset(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
+function need(){if(!sb){msg('Нет соединения с сервером. Проверьте интернет и обновите страницу.','sdbad');return false;}return true;}
+if(sb){try{var o=jget('sb-'+REF+'-auth-token',null);
+ var u=o&&(o.user||(o.currentSession&&o.currentSession.user)||(Array.isArray(o)&&o[0]&&o[0].user)||null);
+ if(u&&u.id&&!u.is_anonymous){var em=u.email||'';
+  USER={id:u.id,name:(u.user_metadata&&(u.user_metadata.nick||u.user_metadata.username))||em.split('@')[0]||'Игрок'};}}catch(e){}}
+var DONE=jget('sd-cloud-done',[]),OUT=jget('sd-cloud-out',[]);
+function markDone(id){if(DONE.indexOf(id)<0){DONE.push(id);if(DONE.length>600)DONE=DONE.slice(-600);jset('sd-cloud-done',DONE);}}
+async function push(pl){
+ if(!sb||!USER)return false;
+ if(DONE.indexOf(pl.match)>=0)return true;
+ var seat=0;
+ var meta={client:pl.match,v:pl.v,mode:pl.mode,diff:pl.difficulty,rev:pl.reverse,ctx:pl.context,code:pl.lessonCode,
+  limit:pl.roundSeconds,fmt:pl.format,crN:pl.creditRounds,crPass:pl.creditThreshold,crHits:pl.creditHits,passed:pl.passed,
+  seat:seat,score:pl.score,winnerSeat:pl.winner,status:pl.status,reason:pl.reason,players:pl.players,
+  coordOffset:pl.coordOffset,theme:pl.theme,light:pl.light};
+ var by={};(pl.log||[]).forEach(function(r){var n=Math.max(1,r.r|0);(by[n]=by[n]||[]).push(r);});
+ var mrow={player1:USER.id,player2:null,mode:pl.mode==='solo'?'bot':'local',visibility:'private',
+  status:pl.status==='completed'?'finished':'abandoned',
+  winner:(pl.status==='completed'&&pl.winner===seat)?USER.id:null,
+  rounds_planned:pl.format==='credit'?(pl.creditRounds||5):5,
+  room_code:'L-'+pl.match,finished_at:new Date().toISOString()};
+ var ins=await sb.from('matches').insert(mrow).select('id').single();
+ if(ins.error){if(ins.error.code==='23505'){markDone(pl.match);return true;}return false;}
+ var mid=ins.data.id,rows=[{match_id:mid,round_no:0,winner_id:null,result:meta}];
+ Object.keys(by).sort(function(a,b){return a-b;}).forEach(function(n){rows.push({match_id:mid,round_no:+n,winner_id:null,result:{seat:seat,tasks:by[n]}});});
+ var ir=await sb.from('rounds').insert(rows);
+ if(ir.error){await sb.from('matches').delete().eq('id',mid);return false;}
+ markDone(pl.match);return true;
+}
+async function flush(){if(!sb||!USER||!OUT.length)return;var left=[];
+ for(var i=0;i<OUT.length;i++){var ok=false;try{ok=await push(OUT[i]);}catch(e){ok=false;}if(!ok)left.push(OUT[i]);}
+ OUT=left;jset('sd-cloud-out',OUT);badge();}
+window.SNOWDUEL={user:USER?{id:USER.id,name:USER.name}:null,roster:null,
+ onResult:function(pl){if(!USER)return;
+  if(!sb){OUT.push(pl);jset('sd-cloud-out',OUT);badge();return;}
+  push(pl).then(function(ok){if(!ok){OUT.push(pl);jset('sd-cloud-out',OUT);}badge();}).catch(function(){OUT.push(pl);jset('sd-cloud-out',OUT);badge();});}};
+var ov=document.createElement('div');ov.id='sdov';ov.className='ov hidden';
+ov.innerHTML='<div class="card oc wide"><div class="oh"><div><div class="mini"><span class="m1">Облако</span><span class="m2">Зимний Птолемей</span></div><h2 id="sdTitle">👤 Аккаунт</h2></div><button class="ghost" id="sdClose">✕ Закрыть</button></div><div class="scroll" id="sdBody" style="padding:14px"></div></div>';
+document.body.appendChild(ov);
+var body=ov.querySelector('#sdBody');
+function msg(t,cls){var m=body.querySelector('#sdMsg');if(m){m.textContent=t;m.className='sdmsg '+(cls||'');}}
+function badge(){var b=document.getElementById('sdAccBtn');if(b)b.textContent=USER?('👤 '+USER.name+(OUT.length?(' · ☁'+OUT.length):'')):'👤 Войти';}
+function open(tab){TAB=tab||(USER?'profile':'auth');ov.classList.remove('hidden');render();}
+function close(){ov.classList.add('hidden');}
+ov.querySelector('#sdClose').addEventListener('click',close);
+document.addEventListener('keydown',function(e){if(e.key==='Escape'&&!ov.classList.contains('hidden')){e.stopPropagation();close();}},true);
+function tabs(){if(!USER)return '';
+ return '<div class="sdtabs"><button class="ghost sm" data-sdtab="profile">👤 Профиль</button><button class="ghost sm" data-sdtab="history">📚 История</button><button class="ghost sm" data-sdtab="top">🏆 Топ</button><button class="ghost sm" data-sdtab="out">☁ Очередь'+(OUT.length?(' ('+OUT.length+')'):'')+'</button></div>';}
+function render(){
+ var h=tabs();
+ if(TAB==='recovery'){h+=recoveryView();}
+ else if(!USER){h+=authView();}
+ else if(TAB==='history'){h+='<div id="sdHist" class="sdmut">Загрузка…</div>';}
+ else if(TAB==='top'){h+='<div id="sdTop" class="sdmut">Загрузка…</div>';}
+ else if(TAB==='out'){h+=outView();}
+ else {h+='<div id="sdProf" class="sdmut">Загрузка…</div>';}
+ body.innerHTML='<div class="sdmsg" id="sdMsg"></div>'+h;
+ body.querySelectorAll('[data-sdtab]').forEach(function(b){b.addEventListener('click',function(){TAB=b.dataset.sdtab;render();});});
+ wire();
+ if(USER&&TAB==='history')loadHistory();
+ if(USER&&TAB==='top')loadTop();
+ if(USER&&TAB==='profile')loadProfile();
+ badge();
+}
+function authView(){return '<div class="sdgrid">'
+ +'<div class="sdbox"><h3>🆕 Регистрация</h3><input id="sdRL" placeholder="Логин (3–20: буквы, цифры, _ -)" maxlength="20"><input id="sdRP" type="password" placeholder="Пароль (мин. 6)"><input id="sdRP2" type="password" placeholder="Повтор пароля"><button class="btn" id="sdReg">Создать аккаунт</button><div class="sdmut" style="font-size:12px;margin-top:6px">Без e-mail пароль сможет сбросить только руководитель вашей группы. E-mail можно добавить позже в профиле.</div></div>'
+ +'<div class="sdbox"><h3>🔑 Вход</h3><input id="sdLL" placeholder="Логин" maxlength="20"><input id="sdLP" type="password" placeholder="Пароль"><button class="btn" id="sdLog">Войти</button><button class="ghost sm" id="sdForgot" style="margin-top:6px">Забыл пароль?</button></div></div>';}
+function recoveryView(){return '<div class="sdbox"><h3>🔐 Новый пароль</h3><input id="sdNP" type="password" placeholder="Новый пароль (мин. 6)"><button class="btn" id="sdNPb">Сохранить пароль</button></div>';}
+function outView(){var h='<div class="sdbox"><h3>☁ Очередь отправки</h3>';
+ if(!OUT.length)h+='<div class="sdmut">Пусто — все партии на сервере.</div>';
+ else{h+='<table><tr><th>Партия</th><th>Статус</th><th>Раундов</th></tr>';
+  OUT.forEach(function(p){h+='<tr><td>'+esc(p.match)+'</td><td>'+esc(p.status)+'</td><td>'+(p.log||[]).length+'</td></tr>';});
+  h+='</table><button class="btn" id="sdFlush" style="margin-top:8px">Отправить сейчас</button>';}
+ return h+'</div>';}
+function wire(){
+ var g=function(id){return body.querySelector('#'+id);};
+ if(g('sdReg'))g('sdReg').addEventListener('click',async function(){
+  if(!need())return;
+  var l=(g('sdRL').value||'').trim().toLowerCase(),p=g('sdRP').value,p2=g('sdRP2').value;
+  if(!/^[a-z0-9_\-]{3,20}$/.test(l))return msg('Логин: 3–20 символов, латиница/цифры/_/-','sdbad');
+  if(p.length<6)return msg('Пароль минимум 6 символов','sdbad');
+  if(p!==p2)return msg('Пароли не совпадают','sdbad');
+  var r=await sb.auth.signUp({email:l+'@game.local',password:p,options:{data:{nick:l}}});
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');
+  if(r.data.user&&(!r.data.user.identities||!r.data.user.identities.length))return msg('Такой логин уже занят','sdbad');
+  msg('Аккаунт создан. Перезагружаю…','sdok');setTimeout(function(){location.reload();},700);});
+ if(g('sdLog'))g('sdLog').addEventListener('click',async function(){
+  if(!need())return;
+  var l=(g('sdLL').value||'').trim().toLowerCase(),p=g('sdLP').value;
+  var r=await sb.auth.signInWithPassword({email:l+'@game.local',password:p});
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');
+  msg('Вход выполнен. Перезагружаю…','sdok');setTimeout(function(){location.reload();},700);});
+ if(g('sdForgot'))g('sdForgot').addEventListener('click',async function(){
+  if(!need())return;
+  var u=await sb.auth.getUser();var em=u.data&&u.data.user&&u.data.user.email||'';
+  if(!em||em.indexOf('@game.local')>=0)return msg('У аккаунта нет подтверждённого e-mail. Попросите руководителя группы привязать вашу почту в кабинете группы.','sdbad');
+  var r=await sb.auth.resetPasswordForEmail(em,{redirectTo:location.origin+location.pathname});
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');
+  msg('Письмо для сброса отправлено на '+em,'sdok');});
+ if(g('sdNPb'))g('sdNPb').addEventListener('click',async function(){
+  if(!need())return;
+  var p=g('sdNP').value;if(p.length<6)return msg('Пароль минимум 6 символов','sdbad');
+  var r=await sb.auth.updateUser({password:p});
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');
+  msg('Пароль обновлён. Перезагружаю…','sdok');setTimeout(function(){location.reload();},700);});
+ if(g('sdFlush'))g('sdFlush').addEventListener('click',function(){flush().then(function(){render();});});
+ if(g('sdLogout'))g('sdLogout').addEventListener('click',async function(){await sb.auth.signOut();location.reload();});
+ if(g('sdNickB'))g('sdNickB').addEventListener('click',async function(){
+  if(!need())return;
+  var v=(g('sdNick').value||'').trim().slice(0,24);if(!v)return msg('Псевдоним пуст','sdbad');
+  var r=await sb.from('profiles').update({display_name:v}).eq('id',USER.id);
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');msg('Псевдоним сохранён','sdok');});
+ if(g('sdPub'))g('sdPub').addEventListener('change',async function(){
+  if(!need())return;
+  var r=await sb.from('profiles').update({is_public:g('sdPub').checked}).eq('id',USER.id);
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');msg('Сохранено','sdok');});
+ if(g('sdEmB'))g('sdEmB').addEventListener('click',async function(){
+  if(!need())return;
+  var v=(g('sdEm').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v))return msg('Не похоже на e-mail','sdbad');
+  var r=await sb.auth.updateUser({email:v});
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');
+  msg('Письмо-подтверждение отправлено на '+v+'. Перейдите по ссылке из письма.','sdok');});
+ if(g('sdPwB'))g('sdPwB').addEventListener('click',async function(){
+  if(!need())return;
+  var p=g('sdPw').value;if(p.length<6)return msg('Пароль минимум 6 символов','sdbad');
+  var r=await sb.auth.updateUser({password:p});
+  if(r.error)return msg('Ошибка: '+r.error.message,'sdbad');msg('Пароль изменён','sdok');});
+}
+async function loadProfile(){
+ var el=body.querySelector('#sdProf');if(!el)return;
+ var r=await sb.from('profiles').select('*').eq('id',USER.id).single();
+ var u=await sb.auth.getUser();var em=(u.data&&u.data.user&&u.data.user.email)||'';
+ var real=em&&em.indexOf('@game.local')<0;
+ if(r.error){el.innerHTML='<div class="sdbad">Профиль не загружен: '+esc(r.error.message)+'</div>';return;}
+ PROF=r.data;
+ el.innerHTML='<div class="sdgrid"><div class="sdbox"><h3>👤 '+esc(PROF.username)+'</h3>'
+  +'<div class="sdmut">Роль: '+esc(PROF.role)+' · с '+esc(String(PROF.created_at).slice(0,10))+'</div>'
+  +'<input id="sdNick" placeholder="Псевдоним (виден в топе)" value="'+esc(PROF.display_name||'')+'" maxlength="24"><button class="ghost sm" id="sdNickB">Сохранить псевдоним</button>'
+  +'<label style="display:block;margin:10px 0"><input type="checkbox" id="sdPub" style="width:auto" '+(PROF.is_public?'checked':'')+'> Профиль открыт для всех (подробная статистика)</label>'
+  +'<button class="ghost sm" id="sdLogout">🚪 Выйти</button></div>'
+  +'<div class="sdbox"><h3>✉️ E-mail и пароль</h3>'
+  +'<div class="sdmut">'+(real?('Подтверждаемый e-mail: '+esc(em)):'E-mail не привязан. Без него пароль сбрасывает только руководитель группы.')+'</div>'
+  +'<input id="sdEm" placeholder="your@mail.ru" value="'+esc(real?em:'')+'"><button class="ghost sm" id="sdEmB">Привязать / сменить e-mail</button>'
+  +'<input id="sdPw" type="password" placeholder="Новый пароль" style="margin-top:10px"><button class="ghost sm" id="sdPwB">Сменить пароль</button></div></div>';
+ wire();
+}
+async function loadHistory(){
+ var el=body.querySelector('#sdHist');if(!el)return;
+ var r=await sb.from('matches').select('id,mode,status,winner,rounds_planned,created_at,room_code').eq('player1',USER.id).order('created_at',{ascending:false}).limit(30);
+ if(r.error){el.innerHTML='<div class="sdbad">'+esc(r.error.message)+'</div>';return;}
+ if(!r.data.length){el.innerHTML='<div class="sdmut">Пока пусто. Сыграйте партию, войдя в аккаунт.</div>';return;}
+ var h='<table><tr><th>Дата</th><th>Режим</th><th>Итог</th><th></th></tr>';
+ r.data.forEach(function(m){h+='<tr><td>'+esc(String(m.created_at).slice(0,16).replace('T',' '))+'</td><td>'+(m.mode==='bot'?'бот':'дуэль')+'</td><td>'+(m.status==='finished'?(m.winner?'<span class="sdok">победа</span>':'<span class="sdbad">поражение</span>'):'<span class="sdmut">не завершена</span>')+'</td><td><button class="ghost sm" data-sdm="'+esc(m.id)+'">раунды</button></td></tr>';});
+ h+='</table><div id="sdRounds"></div>';
+ el.innerHTML=h;
+ el.querySelectorAll('[data-sdm]').forEach(function(b){b.addEventListener('click',function(){showRounds(b.dataset.sdm);});});
+}
+async function showRounds(mid){
+ var box=body.querySelector('#sdRounds');box.innerHTML='<div class="sdmut">Загрузка…</div>';
+ var r=await sb.from('rounds').select('round_no,result').eq('match_id',mid).order('round_no');
+ if(r.error){box.innerHTML='<div class="sdbad">'+esc(r.error.message)+'</div>';return;}
+ var meta=null,rows=[];r.data.forEach(function(x){if(x.round_no===0)meta=x.result;else rows.push(x);});
+ var h='<div class="sdbox" style="margin-top:10px"><h3>Партия '+esc(mid.slice(0,8))+'</h3>';
+ if(meta)h+='<div class="sdmut">формат: '+esc(meta.fmt)+' · сложность: '+esc(meta.diff)+' · счёт: '+esc(JSON.stringify(meta.score))+(meta.fmt==='credit'?(' · зачёт: '+esc(meta.crHits)+'/'+esc(meta.crN)+' (порог '+esc(meta.crPass)+')'):'')+'</div>';
+ h+='<table><tr><th>№</th><th>Тип</th><th>Дано</th><th>Ответ</th><th>Верно</th><th>Время</th></tr>';
+ rows.forEach(function(x){(x.result.tasks||[]).forEach(function(t){if(t.p!==0&&t.p!==undefined)return;
+  h+='<tr><td>'+x.round_no+'</td><td>'+esc(t.ty)+'</td><td>'+esc(JSON.stringify(t.given))+'</td><td>'+esc(t.ans?JSON.stringify(t.ans):'—')+'</td><td>'+(t.ok?'<span class="sdok">✓</span>':'<span class="sdbad">✗</span>')+'</td><td>'+(t.t==null?'—':esc(t.t)+' с')+'</td></tr>';});});
+ box.innerHTML=h+'</table></div>';
+}
+async function loadTop(){
+ var el=body.querySelector('#sdTop');if(!el)return;
+ var r=await sb.from('leaderboard').select('nickname,wins,games_played,win_pct').limit(50);
+ if(r.error){el.innerHTML='<div class="sdbad">'+esc(r.error.message)+'</div>';return;}
+ var h='<table><tr><th>#</th><th>Игрок</th><th>Побед</th><th>Игр</th><th>%</th></tr>';
+ r.data.forEach(function(x,i){h+='<tr><td>'+(i+1)+'</td><td>'+esc(x.nickname)+'</td><td>'+x.wins+'</td><td>'+x.games_played+'</td><td>'+x.win_pct+'</td></tr>';});
+ el.innerHTML=h+'</table>';
+}
+var row=document.querySelector('.start.fx');
+if(row){var b=document.createElement('button');b.className='ghost';b.id='sdAccBtn';b.addEventListener('click',function(){open();});row.appendChild(b);}
+var sh=document.querySelector('#stats .oh');
+if(sh){var b2=document.createElement('button');b2.className='ghost sm';b2.textContent='☁ Облако';b2.addEventListener('click',function(){open(USER?'history':'auth');});sh.insertBefore(b2,sh.lastElementChild);}
+badge();
+if(sb){sb.auth.onAuthStateChange(function(ev,ses){
+ if(ev==='PASSWORD_RECOVERY'){USER=null;open('recovery');}
+ else if(ev==='SIGNED_IN'&&ses&&ses.user&&!ses.user.is_anonymous&&!USER){location.reload();}
+ else if(ev==='SIGNED_OUT'&&USER){location.reload();}});}
+window.addEventListener('online',flush);
+document.addEventListener('visibilitychange',function(){if(!document.hidden)flush();});
+setTimeout(flush,1500);
+})();
+</script>
+<!-- =============== конец SD-CLOUD v1 =============== -->
 <script>
 (function(){
 "use strict";
