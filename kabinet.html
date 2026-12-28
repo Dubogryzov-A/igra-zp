@@ -60,7 +60,6 @@ label.chk input{width:16px;height:16px;accent-color:var(--ice);padding:0}
 .mono{font-family:var(--mono)}
 .mut{color:var(--mut)}
 .ok{color:var(--ok)}.bad{color:var(--bad)}.warn{color:var(--warn)}.ice{color:var(--ice)}.mag{color:var(--mag)}
-/* ---------- header ---------- */
 header{position:fixed;top:0;left:0;right:0;z-index:60;height:60px;display:flex;align-items:center;gap:12px;padding:0 18px;
 background:linear-gradient(180deg,rgba(6,10,28,.94),rgba(6,10,28,.82));backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:center;gap:10px;font:400 17px var(--disp);white-space:nowrap}
@@ -76,7 +75,6 @@ nav.tabs button.on{background:linear-gradient(94deg,rgba(56,182,255,.25),rgba(18
 .uchip{display:flex;align-items:center;gap:8px;background:var(--inner);border:1px solid var(--line2);border-radius:999px;padding:5px 12px 5px 6px;font-size:13px}
 .uchip .av{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--mono);color:#071026;background:linear-gradient(135deg,var(--ice),var(--vio))}
 main{padding:78px 18px 60px;max-width:1440px;margin:0 auto}
-/* ---------- auth ---------- */
 .authwrap{display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:start;padding-top:26px}
 @media(max-width:940px){.authwrap{grid-template-columns:1fr}}
 .hero{animation:rise .6s .05s both}
@@ -98,7 +96,6 @@ main{padding:78px 18px 60px;max-width:1440px;margin:0 auto}
 .msg.ok{border-color:rgba(88,232,107,.5);color:var(--ok)}
 .msg.bad{border-color:rgba(255,92,92,.5);color:var(--bad)}
 .msg.warn{border-color:rgba(255,194,75,.5);color:var(--warn)}
-/* ---------- shell ---------- */
 .shell{display:grid;grid-template-columns:290px 1fr;gap:18px;align-items:start}
 @media(max-width:980px){.shell{grid-template-columns:1fr}}
 .rail{position:sticky;top:76px;display:flex;flex-direction:column;gap:12px;max-height:calc(100vh - 96px);overflow-y:auto;padding-right:4px}
@@ -141,7 +138,6 @@ tbody tr.dragover{outline:2px dashed var(--teal);outline-offset:-2px}
 .empty{border:2px dashed var(--line2);border-radius:16px;padding:34px 22px;text-align:center;color:var(--mut);animation:rise .5s both}
 .empty .big{font-size:34px;margin-bottom:8px}
 .empty b{color:var(--ink)}
-/* ---------- drawer / modal / toast ---------- */
 .scrim{position:fixed;inset:0;z-index:80;background:var(--scrim);backdrop-filter:blur(7px);display:grid;place-items:center;padding:18px;overflow-y:auto;animation:rise .2s both}
 .drawer{position:fixed;top:0;right:0;bottom:0;z-index:90;width:min(560px,100%);background:linear-gradient(180deg,var(--sur),var(--bg1));border-left:1px solid var(--line2);box-shadow:-20px 0 60px rgba(0,0,0,.5);overflow-y:auto;padding:20px;animation:slidein .28s both}
 .drawer h2{font:400 20px var(--disp);margin:4px 0 10px}
@@ -152,7 +148,6 @@ tbody tr.dragover{outline:2px dashed var(--teal);outline-offset:-2px}
 .toast{display:flex;gap:10px;align-items:center;background:linear-gradient(94deg,var(--sur2),var(--sur));border:1px solid var(--line2);border-left:4px solid var(--ice);border-radius:13px;padding:11px 14px;font-size:13.5px;box-shadow:0 12px 34px rgba(0,0,0,.45);animation:rise .25s both}
 .toast.ok{border-left-color:var(--ok)}.toast.bad{border-left-color:var(--bad)}.toast.warn{border-left-color:var(--warn)}
 .toast .sp{flex:1}
-.kbd{font:11px var(--mono);border:1px solid var(--line2);border-radius:6px;padding:2px 6px;color:var(--mut)}
 .code{font:700 15px var(--mono);letter-spacing:.14em;color:var(--warn);background:var(--inner);border:1px dashed var(--line2);border-radius:10px;padding:8px 12px;display:inline-block}
 .statgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}
 .stat{border:1px solid var(--line);border-radius:14px;padding:12px 14px;background:var(--glass);position:relative;overflow:hidden}
@@ -166,6 +161,10 @@ details.rd summary::before{content:"▸";color:var(--ice);transition:transform .
 details.rd[open] summary::before{transform:rotate(90deg)}
 details.rd .in{padding:0 12px 12px;overflow-x:auto}
 .banner{display:flex;gap:10px;align-items:center;flex-wrap:wrap;border:1px solid rgba(255,194,75,.5);background:rgba(255,194,75,.10);color:var(--warn);border-radius:14px;padding:10px 14px;margin-bottom:14px;font-size:13px}
+.banner.ok{border-color:rgba(88,232,107,.5);background:rgba(88,232,107,.10);color:var(--ok)}
+.banner.bad{border-color:rgba(255,92,92,.5);background:rgba(255,92,92,.10);color:var(--bad)}
+.invitehero{border:1px solid var(--line2);border-radius:20px;padding:22px;background:linear-gradient(140deg,rgba(56,182,255,.14),rgba(183,139,255,.10) 55%,rgba(255,92,138,.10));animation:rise .5s both}
+.invitehero .pse{font:400 26px var(--disp);color:var(--warn);margin:6px 0}
 footer{margin-top:34px;color:var(--mut2);font-size:12.5px;text-align:center}
 @media(max-width:640px){header{height:auto;flex-wrap:wrap;padding:8px 12px}main{padding-top:118px}.brand small{display:none}}
 </style>
@@ -186,7 +185,6 @@ footer{margin-top:34px;color:var(--mut2);font-size:12.5px;text-align:center}
 <script>
 (function(){
 "use strict";
-/* ================= конфигурация ================= */
 var SB_URL='https://elyzeavxohswzfcjfewf.supabase.co';
 var SB_KEY='sb_publishable_7Yz-5DxJjY180oaqU0Pc2A_-8ZFAHHb';
 var SITE='https://dubogryzov-a.github.io/igra-zp/';
@@ -197,7 +195,6 @@ function uid(){return 'd'+Math.random().toString(36).slice(2,10);}
 function code6(){return Math.random().toString(36).slice(2,8).toUpperCase();}
 function fmtD(t){if(!t)return '—';var d=new Date(t);return d.toLocaleDateString('ru-RU')+' '+d.toLocaleTimeString('ru-RU',{hour:'2-digit',minute:'2-digit'});}
 function pct(a,b){return b>0?Math.round(100*a/b):0;}
-/* ================= звук ================= */
 var SND=true,AC=null;
 function blip(kind){if(!SND)return;try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();
  var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.connect(g);g.connect(AC.destination);
@@ -205,17 +202,28 @@ function blip(kind){if(!SND)return;try{AC=AC||new (window.AudioContext||window.w
  o.type=kind==='del'?'sawtooth':'sine';o.frequency.setValueAtTime(f[0],t);o.frequency.exponentialRampToValueAtTime(f[1],t+.09);
  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.06,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+.16);
  o.start(t);o.stop(t+.18);}catch(e){}}
-/* ================= состояние ================= */
 var S={mode:'real',user:null,profile:null,tab:'groups',gtab:'members',sel:null,
  groups:[],members:{},roster:{},stats:{},admin:{profiles:[],groups:[],matches:[]},top:[],
  q:{members:'',roster:'',stats:'',admin:''},f:{members:'all',roster:'all',stats:'all'},
  sort:{members:['name',1],roster:['ord',1],stats:['wins',-1],admin:['name',1]},
- selset:{},views:[],order:{},drawer:null,modal:null,undo:null,loading:false};
+ selset:{},views:[],order:{},drawer:null,modal:null,undo:null,loading:false,joinDismissed:false};
 try{S.views=JSON.parse(localStorage.getItem('sd-kab-views')||'[]');}catch(e){S.views=[];}
 try{S.order=JSON.parse(localStorage.getItem('sd-kab-order')||'{}');}catch(e){S.order={};}
+var PARAMS=new URLSearchParams(location.search);
+var P_INV=(PARAMS.get('invite')||PARAMS.get('code')||'').trim().toUpperCase();
+var P_GRP=(PARAMS.get('group')||'').trim().toUpperCase();
+var PEEK=null,JOIN_RESULT=null;
+function hasInviteParam(){return !!(P_INV||P_GRP);}
+function clearParams(){P_INV='';P_GRP='';PEEK=null;JOIN_RESULT=null;try{history.replaceState(null,'',location.pathname);}catch(e){}}
+async function loadPeek(){if(!sb||!hasInviteParam())return;
+ try{var r=P_INV?await sb.rpc('peek_invite',{code:P_INV}):await sb.rpc('peek_group',{code:P_GRP});PEEK=r.data||{ok:false};}catch(e){PEEK={ok:false};}}
+async function doJoin(){if(!sb||!S.user||!hasInviteParam())return;
+ var res=P_INV?await sb.rpc('join_group_by_invite',{code:P_INV}):await sb.rpc('join_group_by_code',{code:P_GRP});
+ JOIN_RESULT=(res&&res.data)||{ok:false,error:'no_response'};
+ if(JOIN_RESULT.ok){blip('ok');await loadAll();}else blip('bad');
+ render();}
 var TYL={full:'sin+cos (полная)',sin:'только sin',cos:'только cos',tan:'tan (высота)',angle:'обратная: угол',ratio:'обратная: отношение'};
 function tyl(k){return TYL[k]||k;}
-/* ================= демо-данные ================= */
 function seedRand(s){return function(){s=(s*9301+49297)%233280;return s/233280;};}
 function demoStore(){
  var r=seedRand(42),names=['Айгуль','Барс','Вера','Глеб','Дана','Ермек','Жанна','Зорина','Ильяс','Кира','Лев','Мира'];
@@ -235,10 +243,10 @@ function demoStore(){
  profiles.forEach(function(p,pi){
   var skill=.45+.5*r();
   for(var m=0;m<4+Math.floor(r()*4);m++){
-   var mid='d-m'+pi+'-'+m,fin=r()>.12,win=r()<skill,rr=[],n=5,hits=0,ts=0,tn=0;
+   var mid='d-m'+pi+'-'+m,fin=r()>.12,win=r()<skill,rr=[],n=5,hits=0;
    for(var k=1;k<=n;k++){var ty=tys[Math.floor(r()*tys.length)],ok=r()<skill,t=6+r()*26;
     rr.push({match_id:mid,round_no:k,winner_id:null,result:{seat:0,tasks:[{p:0,ty:ty,ok:ok,t:+t.toFixed(1),given:{r:+(3+r()*7).toFixed(2),dx:Math.floor(r()*8),dy:Math.floor(r()*8)},ans:{x:Math.floor(r()*10)+1,y:Math.floor(r()*10)+1},ts:Date.now()}]}});
-    if(ok)hits++;ts+=t;tn++;}
+    if(ok)hits++;}
    rr.unshift({match_id:mid,round_no:0,winner_id:null,result:{client:mid,mode:'bot',diff:['easy','mid','hard'][Math.floor(r()*3)],fmt:'hits',score:[hits,n-hits],status:fin?'completed':'abandoned',players:[{id:'host:'+p.id,name:p.display_name},{id:'bot',name:'Бот',bot:true}]}});
    rounds=rounds.concat(rr);
    matches.push({id:mid,player1:p.id,player2:null,mode:'bot',status:fin?'finished':'abandoned',winner:fin&&win?p.id:null,rounds_planned:n,created_at:new Date(Date.now()-86400000*(8-m)-pi*3600000).toISOString(),finished_at:fin?new Date(Date.now()-86400000*(8-m)).toISOString():null,room_code:'L-'+mid});
@@ -246,11 +254,9 @@ function demoStore(){
  return {groups:[g1,g2],members:members,roster:roster,matches:matches,rounds:rounds,profiles:profiles};
 }
 var DEMO=demoStore();
-/* ================= доступ к данным ================= */
 function myId(){return S.user?S.user.id:null;}
 function isLeader(g){return g&&S.user&&g.owner_id===S.user.id;}
 function isAdmin(){return S.profile&&S.profile.role==='admin';}
-async function api(fn){if(S.mode==='demo')return fn.demo();return await fn.real();}
 async function loadAll(){
  S.loading=true;render();
  if(S.mode==='demo'){
@@ -304,7 +310,6 @@ async function loadStats(gid){
     if(bk.best==null||t.t<bk.best)bk.best=t.t;if(gk.best==null||t.t<gk.best)gk.best=t.t;if(u.best==null||t.t<u.best)u.best=t.t;}});});
  S.stats[gid]=out;return out;
 }
-/* ================= toast / undo ================= */
 function toast(text,kind,undoFn){
  var box=$('#toasts'),el=document.createElement('div');el.className='toast '+(kind||'');
  el.innerHTML='<span>'+esc(text)+'</span><span class="sp"></span>'+(undoFn?'<button class="sm" data-undo="1">Отменить</button>':'')+'<button class="sm ghost" data-x="1">✕</button>';
@@ -314,12 +319,11 @@ function toast(text,kind,undoFn){
  if(undoFn){el.querySelector('[data-undo]').onclick=function(){undoFn();kill();blip('ok');};}
  setTimeout(kill,undoFn?9000:4200);
 }
-function withUndo(label,fn){fn();toast(label,'warn',function(){/* closures capture snapshot */});}
-/* ================= рендер ================= */
 function render(){
  renderHeader();
  var m=$('#main');
- if(!S.user){m.innerHTML=authView();return;}
+ if(!S.user){m.innerHTML=hasInviteParam()?inviteView():authView();return;}
+ if(hasInviteParam()&&!JOIN_RESULT&&!S.joinDismissed){m.innerHTML=confirmJoinView();return;}
  if(S.tab==='top'){m.innerHTML=topView();return;}
  if(S.tab==='admin'){m.innerHTML=isAdmin()?adminView():'<div class="empty"><div class="big">🔒</div><b>Раздел только для администратора.</b><div class="mut">Ваша роль: '+esc(S.profile?S.profile.role:'—')+'</div></div>';return;}
  m.innerHTML=shellView();
@@ -330,13 +334,46 @@ function renderHeader(){
   var lbl={groups:'🗂 Группы',top:'🏆 Топ',admin:'🛡 Админ'}[t];
   return '<button data-act="tab" data-tab="'+t+'" class="'+(S.tab===t?'on':'')+'">'+lbl+'</button>';}).join(''):'';
  $('#modepill').innerHTML='<button data-act="mode" data-mode="real" class="'+(S.mode==='real'?'on':'')+'">Сервер</button><button data-act="mode" data-mode="demo" class="'+(S.mode==='demo'?'on':'')+'">Демо</button>';
- $('#sndBtn').textContent=SND?'🔊':'';
+ $('#sndBtn').textContent=SND?'🔊':'🔇';
  $('#uchip').innerHTML=S.user?('<span class="av">'+esc((S.profile&&S.profile.username||S.user.email||'?').slice(0,2).toUpperCase())+'</span><span>'+esc(S.profile&&S.profile.display_name||S.profile&&S.profile.username||'демо')+'</span>'+(isAdmin()?'<span class="tag lead">admin</span>':'')+'<button class="sm ghost" data-act="logout">Выйти</button>'):'<span class="mut">гость</span>';
+}
+function inviteView(){
+ var p=PEEK||{ok:false};
+ var h='<div class="authwrap"><div class="hero"><span class="tag lead">ПЕРСОНАЛЬНОЕ ПРИГЛАШЕНИЕ</span>';
+ if(p.ok){
+  h+='<h1>Группа «'+esc(p.group_name)+'» ждёт тебя</h1>';
+  if(P_INV){h+='<div class="invitehero"><div class="mut">За тобой закреплён псевдоним:</div><div class="pse">'+esc(p.pseudonym)+'</div>'
+   +(p.claimed?'<div class="msg bad">Этот псевдоним уже занят другим учеником. Попросите руководителя выдать новый код.</div>':'<div class="msg ok">Код действителен. После входа или регистрации ты сразу станешь участником группы.</div>')+'</div>';}
+  else{h+='<p>Это '+ (p.is_open?'открытая':'закрытая') +' группа. Вход по ссылке создаёт заявку, которую подтвердит руководитель.</p>';}
+ }else{
+  h+='<h1>Код приглашения не найден</h1><p>Возможно, ссылка устарела или код уже использован. Попросите руководителя группы выдать новый invite-код или персональную ссылку.</p>';
+ }
+ h+='<div class="herostats"><div class="hs"><b>1</b><span>войди или зарегистрируйся</span></div><div class="hs"><b>2</b><span>присоединение автоматически</span></div><div class="hs"><b>3</b><span>играй — статистика у учителя</span></div></div></div>';
+ h+='<div><div class="card"><h2>🔑 Вход / регистрация</h2>'
+ +'<div class="field"><label>Логин</label><input id="aL" placeholder="логин" maxlength="20"></div>'
+ +'<div class="field"><label>Пароль</label><input id="aP" type="password" placeholder="пароль (мин. 6)"></div>'
+ +'<div class="frow"><button class="pri" data-act="login">Войти</button><button data-act="reg">Регистрация</button></div>'
+ +'<div id="authMsg"></div>'
+ +'<div class="msg">После входа присоединение к группе произойдёт автоматически. Если это чужой компьютер — сначала выйдите из чужого аккаунта.</div>'
+ +'</div><div class="card" style="margin-top:14px"><h2>🎮 Уже в группе?</h2><div class="frow"><a href="'+SITE+'"><button class="pri">Перейти в игру</button></a><a href="'+SITE+'kabinet.html"><button class="ghost">Кабинет без кода</button></a></div></div></div></div>';
+ return h;
+}
+function confirmJoinView(){
+ var p=PEEK||{ok:false};
+ var h='<div class="authwrap"><div class="hero"><span class="tag mem">ПОДТВЕРЖДЕНИЕ ВХОДА В ГРУППУ</span>'
+ +'<h1>Присоединиться к группе?</h1>'
+ +'<div class="invitehero"><div class="mut">Вы вошли как:</div><div class="pse" style="color:var(--ice)">'+esc(S.profile&&S.profile.username||S.user.email)+'</div>'
+ +(p.ok?'<div class="mut">Группа: <b style="color:var(--ink)">'+esc(p.group_name)+'</b>'+(P_INV?' · псевдоним: <b style="color:var(--warn)">'+esc(p.pseudonym)+'</b>':'')+'</div>':'<div class="msg bad">Код не распознан.</div>')
+ +(p.claimed?'<div class="msg bad">Псевдоним уже занят другим учеником.</div>':'')+'</div>'
+ +'<div class="frow"><button class="okb" data-act="joinnow">✓ Присоединиться</button><button class="mag" data-act="logout">Это не мой аккаунт → Выйти</button><button class="ghost" data-act="joindismiss">Отмена</button></div>'
+ +(JOIN_RESULT?'':'<div class="msg">Присоединение выполняется под тем аккаунтом, который сейчас вошёл в этом браузере.</div>')+'</div>'
+ +'<div><div class="card"><h2>Что дальше</h2><p class="mut">После присоединения играйте в игру под своим аккаунтом: каждая партия и раунд попадут в статистику класса у руководителя.</p><div class="frow"><a href="'+SITE+'"><button class="pri">Перейти в игру</button></a></div></div></div></div>';
+ return h;
 }
 function authView(){
  return '<div class="authwrap"><div class="hero"><span class="tag lead">ЭПИЗОД I · 8 КЛАСС</span>'
  +'<h1>Кабинет руководителя: классы, псевдонимы и живая статистика боя</h1>'
- +'<p>Создайте группу, внесите лист ожидания с псевдонимами учеников и раздайте персональные invite-коды. Заявки в закрытую группу ждут вашего подтверждения; статистика класса собирается из партий игры автоматически — по типам задач, точности и времени ответа.</p>'
+ +'<p>Создайте группу, внесите лист ожидания с псевдонимами учеников и раздайте персональные invite-ссылки. Заявки в закрытую группу ждут вашего подтверждения; статистика класса собирается из партий игры автоматически — по типам задач, точности и времени ответа.</p>'
  +'<div class="herostats"><div class="hs"><b>7</b><span>таблиц в базе</span></div><div class="hs"><b>RLS</b><span>допуски на сервере</span></div><div class="hs"><b>∞</b><span>групп у руководителя</span></div><div class="hs"><b>±1</b><span>клетка допуска в бою</span></div></div>'
  +'<div class="card" style="margin-top:18px"><h2>🎓 Ученику: вход в группу</h2><div class="field"><label>Код группы или персональный invite-код</label><input id="joinCode" placeholder="например K8B2026X или A1B2C3" maxlength="12"></div><div class="frow"><button class="pri" data-act="join">Присоединиться</button><span class="mut">Открытая группа — сразу участник; закрытая — заявка до подтверждения.</span></div><div id="joinMsg"></div></div>'
  +'</div><div><div class="card"><h2>🔑 Вход руководителя</h2>'
@@ -344,8 +381,8 @@ function authView(){
  +'<div class="field"><label>Пароль</label><input id="aP" type="password" placeholder="пароль"></div>'
  +'<div class="frow"><button class="pri" data-act="login">Войти</button><button data-act="reg">Регистрация</button><button class="ghost" data-act="demologin">Демо-вход без сервера</button></div>'
  +'<div id="authMsg"></div>'
- +'<div class="msg warn" style="margin-top:12px">Для создания группы нужен подтверждённый e-mail (правило базы). Привязать его можно в игре: 👤 профиль → «Привязать e-mail», либо здесь после входа.</div>'
- +'</div><div class="card" style="margin-top:14px"><h2>✉️ Привязать e-mail</h2><div class="field"><label>Действующий e-mail руководителя</label><input id="aE" placeholder="teacher@mail.ru"></div><div class="frow"><button data-act="attach">Отправить подтверждение</button></div><div id="emMsg"></div></div></div></div>';
+ +'<div class="msg warn" style="margin-top:12px">Для создания группы нужен подтверждённый e-mail (правило базы). Привязать его можно в игре: 👤 профиль → «Привязать e-mail».</div>'
+ +'</div></div></div>';
 }
 function shellView(){
  var g=S.groups.find(function(x){return x.id===S.sel;})||null;
@@ -356,6 +393,7 @@ function shellView(){
   :'<div class="empty" style="padding:18px"><div class="big">🗂</div><b>Групп пока нет</b><div class="mut">Создайте первую — или включите «Демо» сверху, чтобы посмотреть кабинет с данными.</div></div>')
  +'</div><div class="card" style="padding:14px"><h2 style="margin-bottom:8px">Сохранённые виды</h2><div id="viewsBox">'+viewsBox()+'</div><div class="frow"><button class="sm" data-act="vsave">💾 Сохранить текущий вид</button></div></div></div>';
  var ws='<div class="workspace">';
+ if(JOIN_RESULT){ws+='<div class="banner '+(JOIN_RESULT.ok?'ok':'bad')+'">'+(JOIN_RESULT.ok?('✓ Вы в группе «'+esc(JOIN_RESULT.name||'')+'»'+(JOIN_RESULT.pseudonym?(' как «'+esc(JOIN_RESULT.pseudonym)+'»'):'')+(JOIN_RESULT.status==='pending'?' — заявка ожидает подтверждения руководителя.':'.')):'Не удалось присоединиться: '+esc(JOIN_RESULT.error||'ошибка'))+' <button class="sm ghost" data-act="joinclear">✕</button></div>';}
  if(S.mode==='demo')ws+='<div class="banner">🧪 Демо-режим: данные вымышленные и живут только в этой вкладке. Переключитесь на «Сервер» для реальной работы.</div>';
  if(!g){ws+='<div class="empty"><div class="big">❄</div><b>Выберите группу слева</b><div class="mut">или создайте новую: лист ожидания, invite-коды, заявки и статистика класса появятся здесь.</div></div></div>';return '<div class="shell">'+rail+ws+'</div>';}
  var lead=isLeader(g);
@@ -387,7 +425,7 @@ function membersView(g,lead){
  +'<select data-bind="f.members"><option value="all"'+(f==='all'?' selected':'')+'>Все статусы</option><option value="approved"'+(f==='approved'?' selected':'')+'>Подтверждённые</option><option value="pending"'+(f==='pending'?' selected':'')+'>Заявки ('+pend+')</option><option value="removed"'+(f==='removed'?' selected':'')+'>Удалённые</option></select>'
  +(lead&&pend?'<button class="okb sm" data-act="approveall" data-g="'+esc(g.id)+'">✓ Принять все заявки ('+pend+')</button>':'')
  +'</div>';
- if(!list.length)return h+'<div class="empty"><div class="big">👥</div><b>Никого не найдено</b><div class="mut">Раздайте invite-коды из листа ожидания или ссылку группы — участники появятся здесь.</div></div>';
+ if(!list.length)return h+'<div class="empty"><div class="big">👥</div><b>Никого не найдено</b><div class="mut">Раздайте invite-ссылки из листа ожидания или ссылку группы — участники появятся здесь.</div></div>';
  h+='<div class="tblwrap"><table><thead><tr>'+(lead?'<th style="cursor:default"><label class="chk"><input type="checkbox" data-act="selall" data-table="members" '+(list.every(function(m){return S.selset[m.user_id];})?'checked':'')+'></label></th>':'')
  +sortTh('members','name','Ученик')+sortTh('members','status','Статус')+sortTh('members','joined_at','Вступил')+'<th style="cursor:default">Профиль</th><th style="cursor:default"></th></tr></thead><tbody>';
  list.forEach(function(m){var p=m.profile,n=(p&&(p.display_name||p.username))||m.user_id;
@@ -422,7 +460,7 @@ function rosterView(g,lead){
  +'<select data-bind="f.roster"><option value="all"'+(f==='all'?' selected':'')+'>Все</option><option value="free"'+(f==='free'?' selected':'')+'>Не присоединились ('+free+')</option><option value="claimed"'+(f==='claimed'?' selected':'')+'>Присоединились</option></select>'
  +(lead?'<button class="pri sm" data-act="rnew" data-g="'+esc(g.id)+'">＋ Псевдоним</button><button class="sm" data-act="rbulk" data-g="'+esc(g.id)+'">📥 Списком</button>':'')
  +'<button class="sm ghost" data-act="csvroster" data-g="'+esc(g.id)+'">⬇ CSV</button></div>';
- if(!list.length)return h+'<div class="empty"><div class="big">📋</div><b>Лист ожидания пуст</b><div class="mut">Внесите псевдонимы учеников — каждый получит персональный invite-код, а вы увидите, кто ещё не присоединился.</div></div>';
+ if(!list.length)return h+'<div class="empty"><div class="big">📋</div><b>Лист ожидания пуст</b><div class="mut">Внесите псевдонимы учеников — каждый получит персональный invite-код и ссылку, а вы увидите, кто ещё не присоединился.</div></div>';
  h+='<div class="tblwrap"><table><thead><tr>'+(lead?'<th style="cursor:default"><label class="chk"><input type="checkbox" data-act="selall" data-table="roster" '+(list.every(function(r){return S.selset[r.id];})?'checked':'')+'></label></th>':'')
  +'<th style="cursor:default">↕</th>'+sortTh('roster','pseudonym','Псевдоним')+'<th style="cursor:default">Invite-код</th>'+sortTh('roster','claimed_by','Статус')+'<th style="cursor:default"></th></tr></thead><tbody>';
  list.forEach(function(r){
@@ -431,7 +469,7 @@ function rosterView(g,lead){
   +'<td class="mut">⠿</td><td><b>'+esc(r.pseudonym)+'</b></td>'
   +'<td><span class="code">'+esc(r.invite_code||'—')+'</span></td>'
   +'<td>'+(r.claimed_by?'<span class="ok">✓ присоединился</span><div class="mut" style="font-size:11px">'+fmtD(r.claimed_at)+'</div>':'<span class="warn">ожидает</span>')+'</td>'
-  +'<td style="white-space:nowrap">'+(r.invite_code?'<button class="sm" data-act="copyinvite" data-code="'+esc(r.invite_code)+'">📋</button>':'')
+  +'<td style="white-space:nowrap">'+(r.invite_code?'<button class="sm" data-act="copyinvite" data-code="'+esc(r.invite_code)+'" title="Копировать код">📋</button><button class="sm" data-act="copyilink" data-code="'+esc(r.invite_code)+'" title="Копировать персональную ссылку">🔗</button>':'')
   +(lead?'<button class="sm ghost" data-act="rregen" data-r="'+esc(r.id)+'" data-g="'+esc(g.id)+'">♻</button>':'')
   +(lead&&r.claimed_by?'<button class="sm ghost" data-act="runclaim" data-r="'+esc(r.id)+'" data-g="'+esc(g.id)+'">⎌</button>':'')
   +(lead?'<button class="sm ghost" data-act="rdel" data-r="'+esc(r.id)+'" data-g="'+esc(g.id)+'">🗑</button>':'')
@@ -493,7 +531,6 @@ function adminView(){
  S.admin.matches.slice(0,120).forEach(function(m){h+='<tr><td class="mut">'+fmtD(m.created_at)+'</td><td>'+esc(m.mode)+'</td><td>'+(m.status==='finished'?'<span class="ok">завершена</span>':'<span class="mut">'+esc(m.status)+'</span>')+'</td><td class="mono">'+esc(m.winner?m.winner.slice(0,8):'—')+'</td><td class="mono mut">'+esc(m.room_code||'')+'</td></tr>';});
  return h+'</tbody></table></div>';
 }
-/* ================= drawer / modal ================= */
 function openDrawer(uid,gid){
  S.drawer={u:uid,g:gid};renderLayers();
  loadStats(gid).then(function(){if(S.drawer&&S.drawer.u===uid)renderLayers();});
@@ -544,10 +581,7 @@ async function fillRounds(det){
 }
 function modal(html){S.modal={html:html};renderLayers();}
 function closeModal(){S.modal=null;renderLayers();}
-/* ================= мутации ================= */
 function refreshStats(gid){delete S.stats[gid];}
-async function persist(fn,demoFn){if(S.mode==='demo'){demoFn();return {error:null};}return await fn();}
-function undoable(label,doFn,undoFn){doFn();render();toast(label,'warn',function(){undoFn();render();});}
 async function createGroup(name,isOpen){
  if(S.mode==='real'&&sb&&S.user){
   var u=await sb.auth.getUser();var em=u.data&&u.data.user&&u.data.user.email||'';
@@ -626,13 +660,12 @@ async function unclaim(gid,rid){
  blip('tick');render();toast('Псевдоним «'+row.pseudonym+'» снова свободен','ok');
 }
 function download(name,text){var b=new Blob(['\ufeff'+text],{type:'text/csv;charset=utf-8'});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(function(){URL.revokeObjectURL(u);},4000);blip('tick');}
-function csvRoster(gid){var rows=(S.roster[gid]||[]).map(function(r){return [r.pseudonym,r.invite_code||'',r.claimed_by?'присоединился':'ожидает',r.claimed_at||''].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(';');});
- download('roster.csv','Псевдоним;Invite-код;Статус;Дата\n'+rows.join('\n'));}
+function csvRoster(gid){var rows=(S.roster[gid]||[]).map(function(r){return [r.pseudonym,r.invite_code||'',r.claimed_by?'присоединился':'ожидает',r.claimed_at||'',SITE+'kabinet.html?invite='+(r.invite_code||'')].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(';');});
+ download('roster.csv','Псевдоним;Invite-код;Статус;Дата;Персональная ссылка\n'+rows.join('\n'));}
 function csvStats(gid){var st=S.stats[gid];if(!st)return;var rows=(S.members[gid]||[]).filter(function(m){return m.status==='approved';}).map(function(m){var u=st.byUser[m.user_id]||{};var p=m.profile;
  return [(p&&(p.display_name||p.username))||m.user_id,u.games||0,u.wins||0,u.losses||0,u.rounds||0,pct(u.hits||0,u.rounds||0),u.tn?+(u.ts/u.tn).toFixed(1):'',u.best==null?'':u.best].map(function(x){return '"'+String(x).replace(/"/g,'""')+'"';}).join(';');});
  download('class-stats.csv','Ученик;Партий;Побед;Поражений;Раундов;Точность%;Ср.время;Лучшее\n'+rows.join('\n'));}
 function copyText(t){if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){toast('Скопировано: '+t,'ok');blip('tick');});}else{window.prompt('Скопируйте:',t);}}
-/* ================= события ================= */
 document.addEventListener('click',async function(e){
  var stop=e.target.closest('[data-stop]');
  var t=e.target.closest('[data-act]');
@@ -646,22 +679,17 @@ document.addEventListener('click',async function(e){
   case 'login':{if(!sb){toast('Сервер недоступен: используйте демо-вход','bad');break;}
    var l=($('#aL').value||'').trim().toLowerCase(),p=$('#aP').value;
    var res=await sb.auth.signInWithPassword({email:l+'@game.local',password:p});
-   if(res.error){$('#authMsg').innerHTML='<div class="msg bad">'+esc(res.error.message)+'</div>';blip('bad');break;}
+   if(res.error){var am=$('#authMsg');if(am)am.innerHTML='<div class="msg bad">'+esc(res.error.message)+'</div>';blip('bad');break;}
    await afterLogin();blip('ok');break;}
   case 'reg':{if(!sb){toast('Сервер недоступен: используйте демо-вход','bad');break;}
    var l2=($('#aL').value||'').trim().toLowerCase(),p2=$('#aP').value;
-   if(!/^[a-z0-9_\-]{3,20}$/.test(l2)){$('#authMsg').innerHTML='<div class="msg bad">Логин: 3–20 символов, латиница/цифры/_/-</div>';break;}
-   if(p2.length<6){$('#authMsg').innerHTML='<div class="msg bad">Пароль минимум 6 символов</div>';break;}
+   if(!/^[a-z0-9_\-]{3,20}$/.test(l2)){var am2=$('#authMsg');if(am2)am2.innerHTML='<div class="msg bad">Логин: 3–20 символов, латиница/цифры/_/-</div>';break;}
+   if(p2.length<6){var am3=$('#authMsg');if(am3)am3.innerHTML='<div class="msg bad">Пароль минимум 6 символов</div>';break;}
    var rr=await sb.auth.signUp({email:l2+'@game.local',password:p2,options:{data:{nick:l2}}});
-   if(rr.error){$('#authMsg').innerHTML='<div class="msg bad">'+esc(rr.error.message)+'</div>';blip('bad');break;}
-   if(rr.data.user&&(!rr.data.user.identities||!rr.data.user.identities.length)){$('#authMsg').innerHTML='<div class="msg bad">Логин занят</div>';break;}
+   if(rr.error){var am4=$('#authMsg');if(am4)am4.innerHTML='<div class="msg bad">'+esc(rr.error.message)+'</div>';blip('bad');break;}
+   if(rr.data.user&&(!rr.data.user.identities||!rr.data.user.identities.length)){var am5=$('#authMsg');if(am5)am5.innerHTML='<div class="msg bad">Логин занят</div>';break;}
    await afterLogin();blip('ok');break;}
-  case 'attach':{if(!sb||!S.user){toast('Сначала войдите','warn');break;}
-   var v=($('#aE').value||'').trim();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(v)){$('#emMsg').innerHTML='<div class="msg bad">Не похоже на e-mail</div>';break;}
-   var ar=await sb.auth.updateUser({email:v});
-   $('#emMsg').innerHTML=ar.error?'<div class="msg bad">'+esc(ar.error.message)+'</div>':'<div class="msg ok">Письмо отправлено на '+esc(v)+'. Перейдите по ссылке, затем войдите снова.</div>';
-   blip(ar.error?'bad':'ok');break;}
-  case 'logout':if(sb)await sb.auth.signOut();S.user=null;S.profile=null;S.groups=[];S.sel=null;render();blip('del');break;
+  case 'logout':if(sb)await sb.auth.signOut();S.user=null;S.profile=null;S.groups=[];S.sel=null;S.joinDismissed=false;JOIN_RESULT=null;render();blip('del');break;
   case 'join':{var c=($('#joinCode').value||'').trim().toUpperCase();if(!c){break;}
    if(!sb||!S.user){$('#joinMsg').innerHTML='<div class="msg warn">Войдите или зарегистрируйтесь (в игре или здесь), затем введите код.</div>';break;}
    var jr=await sb.rpc('join_group_by_invite',{code:c});
@@ -670,19 +698,23 @@ document.addEventListener('click',async function(e){
    if(jc.data&&jc.data.ok){$('#joinMsg').innerHTML='<div class="msg ok">'+(jc.data.status==='approved'?'Вы участник группы «'+esc(jc.data.name)+'»':'Заявка отправлена руководителю группы «'+esc(jc.data.name)+'»')+'</div>';blip('ok');await loadAll();}
    else{$('#joinMsg').innerHTML='<div class="msg bad">Код не найден или вы уже в группе.</div>';blip('bad');}
    break;}
+  case 'joinnow':await doJoin();break;
+  case 'joindismiss':S.joinDismissed=true;clearParams();render();break;
+  case 'joinclear':JOIN_RESULT=null;clearParams();render();break;
   case 'gsel':S.sel=g;S.gtab='members';S.selset={};render();blip('tick');break;
   case 'gtab':S.gtab=t.getAttribute('data-gtab');S.selset={};render();blip('tick');break;
-  case 'gnew':modal('<h2>Новая группа</h2><div class="field"><label>Название (класс / кружок)</label><input id="mGName" placeholder="8 «Б» · тригонометрия" maxlength="60"></div><div class="frow"><label class="chk"><input type="checkbox" id="mGOpen"> Открытая: по ссылке входят сразу</label></div><div class="mut" style="font-size:12.5px;margin-top:8px">Закрытая группа: вход по ссылке создаёт заявку, которую вы подтверждаете. Invite-коды из листа ожидания подтверждают автоматически.</div><div class="frow"><button class="pri" data-act="gcreate">Создать</button><button data-act="mclose">Отмена</button></div>');break;
+  case 'gnew':modal('<h2>Новая группа</h2><div class="field"><label>Название (класс / кружок)</label><input id="mGName" placeholder="8 «Б» · тригонометрия" maxlength="60"></div><div class="frow"><label class="chk"><input type="checkbox" id="mGOpen"> Открытая: по ссылке входят сразу</label></div><div class="mut" style="font-size:12.5px;margin-top:8px">Закрытая группа: вход по ссылке создаёт заявку, которую вы подтверждаете. Invite-коды и персональные ссылки из листа ожидания подтверждают автоматически.</div><div class="frow"><button class="pri" data-act="gcreate">Создать</button><button data-act="mclose">Отмена</button></div>');break;
   case 'gcreate':{var nm=($('#mGName').value||'').trim();if(!nm){toast('Введите название','warn');break;}var op=$('#mGOpen').checked;closeModal();await createGroup(nm,op);break;}
   case 'gset':{var gg=S.groups.find(function(x){return x.id===g;});if(!gg)break;
-   modal('<h2>Настройки группы</h2><div class="field"><label>Название</label><input id="mGName2" value="'+esc(gg.name)+'" maxlength="60"></div><div class="frow"><label class="chk"><input type="checkbox" id="mGOpen2" '+(gg.is_open?'checked':'')+'> Открытая группа</label></div><div class="field"><label>Ссылка для учеников</label><input readonly value="'+esc(SITE+'?group='+gg.join_code)+'"></div><div class="frow"><button class="pri" data-act="gsave" data-g="'+esc(g)+'">Сохранить</button><button class="sm" data-act="copylink" data-g="'+esc(g)+'">🔗 Копировать ссылку</button><button class="mag" data-act="gdel" data-g="'+esc(g)+'">🗑 Удалить группу</button><button data-act="mclose">Закрыть</button></div>');break;}
+   modal('<h2>Настройки группы</h2><div class="field"><label>Название</label><input id="mGName2" value="'+esc(gg.name)+'" maxlength="60"></div><div class="frow"><label class="chk"><input type="checkbox" id="mGOpen2" '+(gg.is_open?'checked':'')+'> Открытая группа</label></div><div class="field"><label>Общая ссылка для учеников</label><input readonly value="'+esc(SITE+'kabinet.html?group='+gg.join_code)+'"></div><div class="mut" style="font-size:12.5px;margin-top:8px">Персональные ссылки (с псевдонимом) копируются кнопкой 🔗 в листе ожидания.</div><div class="frow"><button class="pri" data-act="gsave" data-g="'+esc(g)+'">Сохранить</button><button class="sm" data-act="copylink" data-g="'+esc(g)+'">🔗 Копировать общую ссылку</button><button class="mag" data-act="gdel" data-g="'+esc(g)+'">🗑 Удалить группу</button><button data-act="mclose">Закрыть</button></div>');break;}
   case 'gsave':{var gg2=S.groups.find(function(x){return x.id===g;});if(!gg2)break;var nm2=($('#mGName2').value||'').trim(),op2=$('#mGOpen2').checked;
    if(S.mode==='real'){var ur=await sb.from('groups').update({name:nm2,is_open:op2}).eq('id',g);if(ur.error){toast('Ошибка: '+ur.error.message,'bad');break;}}
    gg2.name=nm2||gg2.name;gg2.is_open=op2;closeModal();blip('ok');render();toast('Сохранено','ok');break;}
   case 'gdel':await deleteGroup(g);break;
   case 'gdelyes':await doDeleteGroup(g);break;
-  case 'copylink':{var gg3=S.groups.find(function(x){return x.id===g;});if(gg3)copyText(SITE+'?group='+gg3.join_code);break;}
+  case 'copylink':{var gg3=S.groups.find(function(x){return x.id===g;});if(gg3)copyText(SITE+'kabinet.html?group='+gg3.join_code);break;}
   case 'copyinvite':copyText(t.getAttribute('data-code'));break;
+  case 'copyilink':copyText(SITE+'kabinet.html?invite='+t.getAttribute('data-code'));break;
   case 'approve':await setMemberStatus(g,u,'approved');toast('Участник подтверждён','ok');break;
   case 'reject':await setMemberStatus(g,u,'removed');toast('Заявка отклонена','warn');break;
   case 'mremove':{var mm=(S.members[g]||[]).find(function(x){return x.user_id===u;});var old=mm?mm.status:'approved';
@@ -706,7 +738,7 @@ document.addEventListener('click',async function(e){
    toast('Удалено псевдонимов: '+snapRows.length,'warn',async function(){for(var b=0;b<snapRows.length;b++){var rw=snapRows[b];
      if(S.mode==='real'){var ir=await sb.from('group_roster').insert({group_id:g,pseudonym:rw.pseudonym,invite_code:rw.invite_code,claimed_by:rw.claimed_by,claimed_at:rw.claimed_at}).select().single();if(ir.data)S.roster[g].push(ir.data);}
      else{DEMO.roster.push(rw);S.roster[g].push(rw);}}render();toast('Возвращено','ok');});break;}
-  case 'rnew':modal('<h2>Новый псевдоним</h2><div class="field"><label>Псевдоним ученика</label><input id="mRName" placeholder="Айгуль" maxlength="24"></div><div class="mut" style="font-size:12.5px">Invite-код создастся автоматически.</div><div class="frow"><button class="pri" data-act="rcreate" data-g="'+esc(g)+'">Добавить</button><button data-act="mclose">Отмена</button></div>');break;
+  case 'rnew':modal('<h2>Новый псевдоним</h2><div class="field"><label>Псевдоним ученика</label><input id="mRName" placeholder="Айгуль" maxlength="24"></div><div class="mut" style="font-size:12.5px">Invite-код и персональная ссылка создадутся автоматически.</div><div class="frow"><button class="pri" data-act="rcreate" data-g="'+esc(g)+'">Добавить</button><button data-act="mclose">Отмена</button></div>');break;
   case 'rcreate':{var pn=($('#mRName').value||'').trim();closeModal();if(pn)await addRoster(g,[pn]);break;}
   case 'rbulk':modal('<h2>Лист ожидания списком</h2><div class="field"><label>По одному псевдониму в строке</label><textarea id="mRList" rows="8" placeholder="Айгуль&#10;Барс&#10;Вера"></textarea></div><div class="frow"><button class="pri" data-act="rbulkgo" data-g="'+esc(g)+'">Добавить всех</button><button data-act="mclose">Отмена</button></div>');break;
   case 'rbulkgo':{var lines=($('#mRList').value||'').split(/\r?\n/);closeModal();await addRoster(g,lines);break;}
@@ -740,7 +772,6 @@ document.addEventListener('change',function(e){
  var b=e.target.getAttribute&&e.target.getAttribute('data-bind');if(!b)return;
  var parts=b.split('.');S[parts[0]][parts[1]]=e.target.value;render();
 });
-/* drag reorder roster */
 var dragId=null;
 document.addEventListener('dragstart',function(e){var tr=e.target.closest&&e.target.closest('tr[draggable="true"]');if(!tr)return;dragId=tr.getAttribute('data-rid');e.dataTransfer.effectAllowed='move';try{e.dataTransfer.setData('text/plain',dragId);}catch(err){}});
 document.addEventListener('dragover',function(e){var tr=e.target.closest&&e.target.closest('tr[draggable="true"]');if(!tr||!dragId)return;e.preventDefault();tr.classList.add('dragover');});
@@ -753,19 +784,21 @@ document.addEventListener('drop',function(e){var tr=e.target.closest&&e.target.c
  S.order[gid]=ord;localStorage.setItem('sd-kab-order',JSON.stringify(S.order));dragId=null;render();blip('tick');});
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(S.modal)closeModal();else if(S.drawer){S.drawer=null;renderLayers();}}});
 $('#sndBtn').addEventListener('click',function(){SND=!SND;$('#sndBtn').textContent=SND?'🔊':'';if(SND)blip('tick');toast(SND?'Звук интерфейса включён':'Звук выключен','ok');});
-/* ================= старт ================= */
 async function afterLogin(){
  var ses=await sb.auth.getSession();S.user=ses.data.session?ses.data.session.user:null;
  if(S.user){var pr=await sb.from('profiles').select('*').eq('id',S.user.id).single();S.profile=pr.data||{username:(S.user.email||'').split('@')[0],role:'player'};}
  S.mode='real';await loadAll();
+ if(hasInviteParam())await doJoin();
 }
 (async function(){
  render();
+ await loadPeek();
  if(sb){try{var ses=await sb.auth.getSession();
-  if(ses.data.session){S.user=ses.data.session.user;var pr=await sb.from('profiles').select('*').eq('id',S.user.id).single();S.profile=pr.data||null;await loadAll();return;}
+  if(ses.data.session){S.user=ses.data.session.user;var pr=await sb.from('profiles').select('*').eq('id',S.user.id).single();S.profile=pr.data||null;await loadAll();render();return;}
   sb.auth.onAuthStateChange(function(ev,ss){if(ev==='SIGNED_IN'&&ss&&ss.user&&!S.user){afterLogin();}if(ev==='SIGNED_OUT'&&S.user&&S.mode==='real'){S.user=null;S.profile=null;render();}});
  }catch(e){}}
- if(!S.user&&!S.groups.length){S.mode='demo';S.user={id:'demo-me',email:'demo@local'};S.profile={id:'demo-me',username:'demo-rukovoditel',display_name:'Демо-руководитель',role:'admin',is_public:true};await loadAll();}
+ if(!S.user&&!hasInviteParam()&&!S.groups.length){S.mode='demo';S.user={id:'demo-me',email:'demo@local'};S.profile={id:'demo-me',username:'demo-rukovoditel',display_name:'Демо-руководитель',role:'admin',is_public:true};await loadAll();}
+ render();
 })();
 })();
 </script>
